@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>Gerador Sensi FF Leve</title>
+  <style>
+    body {
+      background: #121212;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
+      margin: 0;
+    }
+    h1 { color: #00ffcc; text-transform: uppercase; margin-bottom: 5px; }
+    p { color: #aaa; font-size: 14px; }
+    
+    .box {
+      background: #1e1e1e;
+      padding: 20px;
+      border-radius: 15px;
+      border: 1px solid #333;
+      max-width: 400px;
+      margin: 0 auto;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    }
+
+    /* Botão Vermelho Chamativo */
+    button.btn-start {
+      background: #ff0040;
+      color: white;
+      border: none;
+      width: 100%;
+      padding: 15px;
+      font-size: 18px;
+      font-weight: bold;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button.btn-start:active { background: #d00030; transform: scale(0.98); }
+
+    .loading {
+      display: none;
+      margin: 20px auto;
+      border: 4px solid #333;
+      border-top: 4px solid #00ffcc;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      animation: spin 1s linear infinite;
+    }
+
+    #resultado { display: none; margin-top: 20px; text-align: left; }
+    
+    .item {
+      background: #2a2a2a;
+      padding: 10px;
+      margin-bottom: 8px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-left: 3px solid #00ffcc;
+    }
+    .item span { font-weight: bold; font-size: 18px; color: #fff; }
+    .label { font-size: 14px; color: #ccc; }
+
+    .aviso-erro {
+      color: #ff4444;
+      font-size: 12px;
+      margin-top: 10px;
+      display: none;
+    }
+
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+  <h1>Sensi FF 2026</h1>
+  <p>Versão Lite (Para todos os celulares)</p>
+
+  <div class="box">
+    <button id="botao-gerar" class="btn-start" onclick="iniciarAnalise()">BUSCAR SENSI</button>
+    
+    <div id="loading" class="loading"></div>
+
+    <div id="resultado">
+      <div style="text-align:center; margin-bottom:15px; color:#00ffcc; font-size:14px;" id="nome-celular"></div>
+
+      <div class="item">
+        <div class="label">DPI (Largura Mínima)</div>
+        <span id="res-dpi">--</span>
+      </div>
+      <div class="item">
+        <div class="label">Geral</div>
+        <span id="res-geral" style="color:#ff0040">--</span>
+      </div>
+      <div class="item">
+        <div class="label">Ponto Vermelho</div>
+        <span id="res-red">--</span>
+      </div>
+      <div class="item">
+        <div class="label">Mira 2x</div>
+        <span id="res-2x">--</span>
+      </div>
+      <div class="item">
+        <div class="label">Mira 4x</div>
+        <span id="res-4x">--</span>
+      </div>
+      <div class="item">
+        <div class="label">Botão de Tiro</div>
+        <span id="res-botao">--</span>
+      </div>
+
+      <button style="background:transparent; border:1px solid #555; color:#888; width:100%; padding:10px; margin-top:15px; border-radius:8px;" onclick="location.reload()">🔄 Limpar e Tentar de Novo</button>
+    </div>
+    
+    <div id="msg-erro" class="aviso-erro"></div>
+  </div>
+
+  <script>
+    // Usando var e function antigas para compatibilidade total com celulares fracos
+    function iniciarAnalise() {
+      try {
+        var btn = document.getElementById('botao-gerar');
+        var load = document.getElementById('loading');
+        var res = document.getElementById('resultado');
+
+        // Esconde botão, mostra loading
+        btn.style.display = 'none';
+        load.style.display = 'block';
+
+        // Espera 1.5 segundos
+        setTimeout(function() {
+          calcularSensi();
+          load.style.display = 'none';
+          res.style.display = 'block';
+        }, 1500);
+      } catch (e) {
+        alert("Erro no script: " + e.message);
+      }
+    }
+
+    function calcularSensi() {
+      var ua = navigator.
